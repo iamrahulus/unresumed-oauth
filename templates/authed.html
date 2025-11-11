@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Unresumed OAuth</title></head>
+  <body>
+    <h1>Welcome, {{login}}</h1>
+    <p>Name: {{name}} | Email: {{email}}</p>
+    <form action="/collect" method="post">
+      <fieldset>
+        <legend>Collect</legend>
+        <label>Mode:</label>
+        <label><input type="radio" name="mode" value="user" checked> User owned repos</label>
+        <label><input type="radio" name="mode" value="repos"> Specific repos</label><br>
+        <label>Repos (owner1/repo1,owner2/repo2):</label>
+        <input name="repos" placeholder="owner1/repo1,owner2/repo2">
+      </fieldset>
+      <button type="submit">Start Collection</button>
+    </form>
+    <p><a href="/me">/me (JSON)</a></p>
+  </body>
+</html>
+

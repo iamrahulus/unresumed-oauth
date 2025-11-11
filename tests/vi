@@ -1,0 +1,12 @@
+from app.oauth import verify_state, make_login_redirect
+
+def test_state_roundtrip():
+    # smoke test: state is signed; verify_state returns dict with 'next'
+    url = make_login_redirect("/authed")
+    assert "state=" in url
+    from urllib.parse import parse_qs, urlparse
+    q = parse_qs(urlparse(url).query)
+    state = q["state"][0]
+    data = verify_state(state)
+    assert data.get("next") == "/authed"
+
